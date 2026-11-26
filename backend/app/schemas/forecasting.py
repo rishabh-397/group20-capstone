@@ -27,8 +27,16 @@ class ForecastPoint(BaseModel):
     predicted: float
 
 
+class ModelComparisonRow(BaseModel):
+    model: str
+    r2_score: float
+    mae: float
+    mape_pct: float
+
+
 class ForecastingResponse(BaseModel):
     model: str
+    model_comparison: Optional[List[ModelComparisonRow]] = None
     metrics: ForecastMetrics
     alternate_model: Optional[AlternateModel] = None
     historical_vs_predicted: List[ActualVsPredicted]

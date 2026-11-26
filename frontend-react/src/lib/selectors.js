@@ -48,7 +48,7 @@ export function segmentDetail(extra) {
   const e = extra || {};
   return {
     avgSales: num(pick(e, ["avg_sales", "average_sales", "mean_sales", "avg_value", "avg_transaction_value", "avg_amount"])),
-    avgDiscount: num(pick(e, ["avg_discount", "average_discount", "mean_discount", "discount"])),
+    avgDiscount: num(pick(e, ["avg_discount_pct", "avg_discount", "average_discount", "mean_discount", "discount"])),
     avgQuantity: num(pick(e, ["avg_quantity", "average_quantity", "mean_quantity", "quantity"])),
   };
 }
@@ -70,7 +70,15 @@ export function kpiFields(payload) {
 
 export function forecastSeries(payload) {
   const f = unwrap(payload);
-  const historyBlock = findBlock(f, ["history", "historical", "actual", "actuals", "past", "historical_sales"]);
+  const historyBlock = findBlock(f, [
+    "historical_vs_predicted",
+    "history",
+    "historical",
+    "actual",
+    "actuals",
+    "past",
+    "historical_sales",
+  ]);
   const history = asPoints(
     historyBlock,
     ["period", "month", "date", "ds", "label", "x"],
@@ -80,7 +88,15 @@ export function forecastSeries(payload) {
     ["period", "month", "date", "ds", "label", "x"],
     ["predicted", "yhat", "prediction", "fitted"]);
   const forecast = asPoints(
-    findBlock(f, ["forecast", "predicted", "prediction", "predictions", "future", "forecasted_sales"]),
+    findBlock(f, [
+      "forecast_next_3_months",
+      "forecast",
+      "predicted",
+      "prediction",
+      "predictions",
+      "future",
+      "forecasted_sales",
+    ]),
     ["period", "month", "date", "ds", "label", "x"],
     ["sales", "value", "predicted", "yhat", "y", "amount"]);
   return { history, fit, forecast };

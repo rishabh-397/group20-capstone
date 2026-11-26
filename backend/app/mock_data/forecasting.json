@@ -1,4 +1,11 @@
 {
+  "model_comparison": [
+    {"model": "Same month last year (naive baseline)", "r2_score": 0.681, "mae": 663216, "mape_pct": 1.58},
+    {"model": "SARIMA(1,0,0)(1,1,0,12)", "r2_score": 0.641, "mae": 683850, "mape_pct": 1.63},
+    {"model": "Linear Regression: time + month dummies (Phase 1)", "r2_score": 0.612, "mae": 823749, "mape_pct": 1.98},
+    {"model": "Days in month only", "r2_score": 0.327, "mae": 996404, "mape_pct": 2.39},
+    {"model": "Gradient Boosting", "r2_score": 0.232, "mae": 1064690, "mape_pct": 2.59}
+  ],
   "model": "Linear Regression (time index + calendar-month dummies)",
   "metrics": {
     "mae": 823749.0,
@@ -88,6 +95,6 @@
       "predicted": 43357667.68
     }
   ],
-  "forecast_note": "Forward forecast computed by Rishabh using Kalpaang's exact documented Model B methodology (Linear Regression, time index + calendar-month dummies) from his v2 script \u2014 refit on the full 60 months (not just the 48-month train split) per standard practice before producing a genuine forward forecast, then extrapolated to t=60,61,62 for Jan-Mar 2024. Validated by reproducing Kalpaang's exact reported holdout numbers first (R\u00b2=0.612, MAE=823,749 on his 12-month test split) before refitting \u2014 confirms this uses his real, documented method, not an approximation. February 2024 is predicted lowest, consistent with the real seasonal dip observed in every prior year (2019-2023).",
-  "note": "Re-run in full on the corrected v2 dataset. The v1 result (LR R\u00b2=0.673, RF R\u00b2=-3.84) was driven almost entirely by a fake rising-volume trend (a Sales Date construction bug, since fixed) \u2014 Random Forest failed in v1 because it cannot extrapolate a trend. With the artifact removed, both models now fit a genuinely flat, seasonal series: Linear Regression with calendar-month dummies explains 61.2% of held-out variance; Random Forest is now competitive (47.1%) rather than catastrophically wrong. Order-level Sales prediction (Model A: Quantity/Discount/Age/Category/Region/Outlet/City/Segment) remains R\u2248 0 on both dataset versions \u2014 confirmed genuine dataset limitation, not a modeling error."
+  "forecast_note": "Forward forecast uses the team's documented method (Linear Regression, time index + calendar-month dummies), refit on all 60 months and extrapolated to Jan-Mar 2024. It reproduces the reported holdout result (R2 = 0.612, MAE = 823,749) before refitting. February 2024 is predicted lowest; part of this dip comes from February having fewer days, so read the seasonal pattern together with month length.",
+  "note": "Re-run on the corrected v2 dataset. An earlier result was driven by a Sales Date construction bug that created a fake rising trend; with that fixed, the series is flat and mildly seasonal. Linear Regression with calendar-month dummies explains 61.2% of held-out variance, and Random Forest 47.1%. A simple same-month-last-year baseline scores slightly better (R2 = 0.681), so the model comparison table is the fair way to judge them. Order-level prediction remains near zero R2 on both dataset versions, a genuine dataset limitation rather than a modelling error."
 }

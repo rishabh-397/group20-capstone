@@ -55,15 +55,15 @@ function buildFindings(segData, marginData) {
 const RECOMMENDATIONS = [
   {
     title: "Protect margin on heavy-discount transactions",
-    body: "The mid-value, heavy-discount cluster is where discount depth and volume overlap. Cap the discount band there before widening promotions elsewhere.",
+    body: "The high-discount, low-margin group is the largest at about 43% of orders, yet it earns less total profit than the low-discount group. Cap the discount band there before widening promotions elsewhere.",
   },
   {
     title: "Set discount policy by tier, not as one blanket rule",
-    body: "Margin decays in a clean, predictable curve from 0–10% discount through 50%+, so a single storewide discount cap either leaves margin on the table at the shallow end or erodes it too far at the deep end. A tiered cap tracks the actual curve instead.",
+    body: "Margin decays in a clean, predictable curve from 0-10% discount through 50%+, so a single storewide discount cap either leaves margin on the table at the shallow end or erodes it too far at the deep end. A tiered cap tracks the actual curve instead.",
   },
   {
-    title: "Treat low-value, low-discount buyers as a volume base",
-    body: "This group buys without prompting, so discounting into it spends margin on sales that were already going to happen. Use it to stabilise baseline demand in the forecast instead.",
+    title: "Protect the low-discount, high-margin group",
+    body: "This group is about 29% of orders but earns the most total profit, at roughly 21.7% margin. Discounting into it spends margin on sales that were likely to happen anyway.",
   },
 ];
 

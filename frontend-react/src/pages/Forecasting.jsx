@@ -20,8 +20,8 @@ function PendingNotice() {
           fix goes in and the model is retrained on the corrected data.
         </p>
         <p>
-          This page renders as soon as the response carries a <code>history</code> array and a <code>forecast</code>{" "}
-          array of <code>{"{ period, sales }"}</code> objects — no frontend work left on my side.
+          This page reads <code>historical_vs_predicted</code> and <code>forecast_next_3_months</code>. Model
+          comparison results appear when the response includes a <code>model_comparison</code> array.
         </p>
       </Pending>
     </Panel>
@@ -60,13 +60,24 @@ export default function Forecasting() {
           labels={labels}
           rawHistory={history}
           rawPredicted={predicted}
+          modelComparison={Array.isArray(data.model_comparison) ? data.model_comparison : []}
+          modelName={data.model}
         />;
       }}
     </Async>
   );
 }
 
-function ForecastBody({ history, fit, forecastBridged, labels, rawHistory, rawPredicted }) {
+function ForecastBody({
+  history,
+  fit,
+  forecastBridged,
+  labels,
+  rawHistory,
+  rawPredicted,
+  modelComparison,
+  modelName,
+}) {
   const [chunk, setChunk] = useState(0);
   const total = labels.length;
   const totalChunks = Math.max(1, Math.ceil(total / CHUNK_SIZE));
@@ -123,6 +134,32 @@ function ForecastBody({ history, fit, forecastBridged, labels, rawHistory, rawPr
       >
         <LineChart sets={sets} xLabels={chunkLabels} refLines={refLines} />
       </Panel>
+      {modelComparison.length > 0 && (
+        <Panel title="Model comparison" hint={modelName ? `Forecast model: ${modelName}` : undefined}>
+          <div className="integration-table-wrap">
+            <table className="integration-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th className="num">R²</th>
+                  <th className="num">MAE</th>
+                  <th className="num">MAPE</th>
+                </tr>
+              </thead>
+              <tbody>
+                {modelComparison.map((row) => (
+                  <tr key={row.model}>
+                    <td>{row.model}</td>
+                    <td className="num">{pct(row.r2_score)}</td>
+                    <td className="num">{money(row.mae)}</td>
+                    <td className="num">{Number.isFinite(row.mape_pct) ? `${row.mape_pct}%` : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+      )}
     </>
   );
 }

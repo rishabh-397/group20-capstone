@@ -10,21 +10,21 @@ const SEGMENT_COLORS = ["var(--segment-teal)", "var(--segment-blue)", "var(--seg
 
 const KNOWN_SEGMENTS = [
   {
-    pattern: /high value.*low discount/,
-    label: "High-Value, Low-Discount",
-    description: "Higher-value purchases with lower discounts",
+    pattern: /low discount.*high margin/,
+    label: "Low Discount, High Margin",
+    description: "Shallow discounts, strongest profit margin",
     color: SEGMENT_COLORS[0],
   },
   {
-    pattern: /low value.*low discount/,
-    label: "Low-Value, Low-Discount",
-    description: "Lower-value purchases with lower discounts",
+    pattern: /mid discount.*mid margin/,
+    label: "Mid Discount, Mid Margin",
+    description: "Moderate discounts, moderate margin",
     color: SEGMENT_COLORS[1],
   },
   {
-    pattern: /mid value.*heavy discount/,
-    label: "Mid-Value, Heavy-Discount",
-    description: "Mid-value purchases with deeper discounts",
+    pattern: /high discount.*low margin/,
+    label: "High Discount, Low Margin",
+    description: "Deepest discounts, thinnest margin",
     color: SEGMENT_COLORS[2],
   },
 ];
@@ -63,6 +63,10 @@ function SegmentCard({ segment }) {
     Number.isFinite(d.avgDiscount)
       ? ["Average discount", d.avgDiscount <= 1 ? pct(d.avgDiscount) : `${decimal(d.avgDiscount)}%`]
       : null,
+    (() => {
+      const m = num(pick(segment.extra, ["avg_profit_margin_pct", "avg_profit_margin"], NaN));
+      return Number.isFinite(m) ? ["Average margin", `${decimal(m)}%`] : null;
+    })(),
     Number.isFinite(d.avgQuantity) ? ["Average quantity", decimal(d.avgQuantity)] : null,
   ].filter(Boolean);
 
@@ -127,7 +131,11 @@ export default function Segmentation() {
     <div className="segmentation-page">
       <Async endpoint={seg} what="segmentation results">
         {(data) => {
-          const segs = segmentSeries(data).map(presentSegment);
+          const raw = segmentSeries(data);
+          const rawTotal = raw.reduce((s, d) => s + d.value, 0) || 1;
+          const segs = raw
+            .map((s) => ({ ...s, extra: { ...s.extra, share_pct: (s.value / rawTotal) * 100 } }))
+            .map(presentSegment);
           if (!segs.length) return <Empty>The segmentation endpoint returned no clusters.</Empty>;
           const total = segs.reduce((s, d) => s + d.value, 0) || 1;
 
@@ -150,9 +158,8 @@ export default function Segmentation() {
 
               <Panel title="How to read these segments">
                 <p className="prose">
-                  Each segment describes transaction value and discount depth, not a named customer. The labels and
-                  counts above come from the segmentation response; average sale, discount and quantity appear only
-                  when those fields are present.
+                  Each group describes discount depth and profit margin, not a named customer. Average sale value is about the same in
+                  every group, so the groups separate on pricing behaviour. Group sizes and averages come from the segmentation response.
                 </p>
               </Panel>
             </>
