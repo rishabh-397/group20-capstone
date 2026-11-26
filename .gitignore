@@ -6,3 +6,6 @@ node_modules/
 dist/
 .vite/
 Thumbs.db
+phase2/cleaned_data2.csv
+phase2/master_sales.csv
+phase2/customer_clusters.csv
