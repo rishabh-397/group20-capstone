@@ -37,8 +37,8 @@ function buildFindings(segData, marginData) {
   }
 
   findings.push({
-    title: "Category, region and outlet don't move sales here",
-    body: "This was tested directly, not assumed: ANOVA found no statistically significant effect of category, region, or outlet on sales in this dataset. The near-flat bars on the Sales Analysis page are the honest result of that test, not a display issue — we're reporting it as found rather than smoothing it into a more dramatic-looking chart.",
+    title: "Category, region and outlet don't meaningfully move sales",
+    body: "This was tested directly, not assumed: average order value differs by under 1% across categories and outlet types, and by about 2% across regions (statistically borderline, too small to matter). Region totals differ mainly because regions contain different numbers of states. The near-flat bars on the Sales Analysis page are the honest result, not a display issue.",
     src: "Source: ANOVA testing performed on the cleaned dataset",
   });
 

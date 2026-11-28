@@ -19,6 +19,10 @@ def main():
     df = pd.read_csv(SOURCE_CSV, low_memory=False)
     df["Order Date"] = pd.to_datetime(df["Order Date"])
     df["Sales Date"] = pd.to_datetime(df["Sales Date"])
+    STATE_REGION = {"Delhi": "North", "Punjab": "North", "Rajasthan": "North", "Uttar Pradesh": "North",
+                    "Gujarat": "West", "Maharashtra": "West", "Madhya Pradesh": "West",
+                    "Karnataka": "South", "Tamil Nadu": "South", "West Bengal": "East"}
+    df["Region"] = df["State"].map(STATE_REGION)
 
     # --- dim_customers ---
     customers = df[["Customer ID", "Segment"]].drop_duplicates("Customer ID").copy()

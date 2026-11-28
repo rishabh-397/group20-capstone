@@ -132,9 +132,10 @@ export default function SalesAnalysis() {
             <Panel title="Sales by category" controls={controls}>
               {cat.length ? <CategoryBarChart series={cat} /> : <Empty>No category breakdown in the response.</Empty>}
               <p className="footnote" style={{ marginTop: 14 }}>
-                Category, region, and outlet sales show relatively similar patterns across the dataset. Statistical
-                analysis found no statistically significant effect from these three factors on sales. The
-                discount–margin analysis below highlights the key variation observed in the dataset.
+                Region totals differ because regions contain different numbers of states (for example North has four,
+                East has one). Average order value is within about 2% across regions and under 1% across categories and
+                outlet types, so none of these factors meaningfully changes sales per order. The discount–margin
+                analysis below highlights the key variation in the dataset.
               </p>
             </Panel>
 
