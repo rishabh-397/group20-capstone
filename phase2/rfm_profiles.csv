@@ -1,0 +1,5 @@
+segment_name,customers,avg_recency_days,avg_orders,avg_spend,total_spend,share_pct
+Champions,1203,28.4,19.2,10685.9,12855080.4,20.5
+At-risk regulars,1455,231.6,5.0,1943.3,2827469.2,24.8
+Active customers,1262,29.2,3.0,851.3,1074327.9,21.5
+Lapsed,1958,397.6,1.4,315.6,617926.7,33.3

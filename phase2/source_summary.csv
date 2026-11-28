@@ -1,0 +1,4 @@
+source,rows,customers_or_stores,first_date,last_date,cleaning
+original_group20,100000,100000,2019-01-01,2023-12-31,no cleaning needed
+online_retail_ii_uci,36969,5878,2009-12-01,2011-12-09,"dropped: 34335 duplicate lines, 19104 cancellations, 6019 non-positive qty/price, 228488 lines without Customer ID; lines grouped to invoices"
+walmart_weekly_kaggle,6435,45,2010-02-05,2012-10-26,"store-level weekly series (entities are stores, not customers)"

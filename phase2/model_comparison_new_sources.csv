@@ -1,0 +1,9 @@
+dataset,model,R2,MAE,MAPE_pct
+Walmart weekly (USD),Naive: same week last year,0.261,1181619,2.5
+Walmart weekly (USD),Naive: last 4-week average,-0.044,1277279,2.76
+Walmart weekly (USD),Ridge: trend + yearly cycle + holiday,-0.912,2035279,4.32
+Walmart weekly (USD),Gradient Boosting (+ last-year lag),-0.293,1612003,3.4
+Online Retail II weekly (GBP),Naive: same week last year,0.353,39371,18.67
+Online Retail II weekly (GBP),Naive: last 4-week average,-0.371,61970,26.97
+Online Retail II weekly (GBP),Ridge: trend + yearly cycle + holiday,0.278,40822,18.95
+Online Retail II weekly (GBP),Gradient Boosting (+ last-year lag),0.363,37148,16.74
