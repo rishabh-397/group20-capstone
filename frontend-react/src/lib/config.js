@@ -18,6 +18,9 @@ export const ENDPOINTS = {
   // Confirm this path with Rishabh — assumed, not verified.
   forecast: env.VITE_EP_FORECAST || "/forecast/",
   discountMargin: env.VITE_EP_DISCOUNT_MARGIN || "/sales/discount-margin",
+  rfm: env.VITE_EP_RFM || "/phase2/rfm",
+  sources: env.VITE_EP_SOURCES || "/phase2/sources",
+  forecastSources: env.VITE_EP_FORECAST_SOURCES || "/phase2/forecast-sources",
 };
 
 export const PALETTE = [

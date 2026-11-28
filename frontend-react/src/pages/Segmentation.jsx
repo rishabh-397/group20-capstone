@@ -2,6 +2,7 @@ import { useEndpoint } from "../api/DataProvider.jsx";
 import { Async, Empty } from "../components/States.jsx";
 import Panel from "../components/Panel.jsx";
 import Donut from "../components/charts/Donut.jsx";
+import { RfmPanel, SourcesPanel } from "../components/Phase2Panels.jsx";
 import { segmentDetail, segmentSeries } from "../lib/selectors.js";
 import { num, pick } from "../lib/normalize.js";
 import { count, decimal, money, pct } from "../lib/format.js";
@@ -162,6 +163,8 @@ export default function Segmentation() {
                   every group, so the groups separate on pricing behaviour. Group sizes and averages come from the segmentation response.
                 </p>
               </Panel>
+              <RfmPanel />
+              <SourcesPanel />
             </>
           );
         }}

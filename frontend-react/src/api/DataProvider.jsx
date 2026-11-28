@@ -11,6 +11,9 @@ const KEYS = {
   segmentation: ENDPOINTS.segmentation,
   forecast: ENDPOINTS.forecast,
   discountMargin: ENDPOINTS.discountMargin,
+  rfm: ENDPOINTS.rfm,
+  sources: ENDPOINTS.sources,
+  forecastSources: ENDPOINTS.forecastSources,
 };
 
 const initial = Object.fromEntries(
