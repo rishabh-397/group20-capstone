@@ -1,0 +1,14 @@
+{
+  "holdout_weeks": 26,
+  "note": "Weekly forecasts, last 26 weeks held out. A same-week-last-year baseline is hard to beat; gradient boosting is slightly better on Online Retail II only.",
+  "results": [
+    {"dataset": "Walmart weekly (USD)", "model": "Naive: same week last year", "r2": 0.261, "mae": 1181619, "mape_pct": 2.50},
+    {"dataset": "Walmart weekly (USD)", "model": "Naive: last 4-week average", "r2": -0.044, "mae": 1277279, "mape_pct": 2.76},
+    {"dataset": "Walmart weekly (USD)", "model": "Ridge: trend + yearly cycle + holiday", "r2": -0.912, "mae": 2035279, "mape_pct": 4.32},
+    {"dataset": "Walmart weekly (USD)", "model": "Gradient Boosting (+ last-year lag)", "r2": -0.293, "mae": 1612003, "mape_pct": 3.40},
+    {"dataset": "Online Retail II weekly (GBP)", "model": "Naive: same week last year", "r2": 0.353, "mae": 39371, "mape_pct": 18.67},
+    {"dataset": "Online Retail II weekly (GBP)", "model": "Naive: last 4-week average", "r2": -0.371, "mae": 61970, "mape_pct": 26.97},
+    {"dataset": "Online Retail II weekly (GBP)", "model": "Ridge: trend + yearly cycle + holiday", "r2": 0.278, "mae": 40822, "mape_pct": 18.95},
+    {"dataset": "Online Retail II weekly (GBP)", "model": "Gradient Boosting (+ last-year lag)", "r2": 0.363, "mae": 37148, "mape_pct": 16.74}
+  ]
+}

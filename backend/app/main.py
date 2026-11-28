@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.core.config import settings
-from app.routers import kpis, sales, segmentation, forecasting, discount_margin
+from app.routers import kpis, sales, segmentation, forecasting, discount_margin, phase2_sources
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -47,6 +47,7 @@ app.include_router(sales.router, prefix=settings.API_V1_PREFIX)
 app.include_router(segmentation.router, prefix=settings.API_V1_PREFIX)
 app.include_router(forecasting.router, prefix=settings.API_V1_PREFIX)
 app.include_router(discount_margin.router, prefix=settings.API_V1_PREFIX)
+app.include_router(phase2_sources.router, prefix=settings.API_V1_PREFIX)
 
 # Alias: frontend calls /api/v1/forecast/ (singular) and expects keys named
 # "history" and "forecast" (not historical_vs_predicted/forecast_next_3_months).
