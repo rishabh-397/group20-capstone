@@ -1,0 +1,159 @@
+{
+  "question": "Will a customer who has bought before place no order in the next 90 days?",
+  "currency": "GBP",
+  "customers_scored": 5878,
+  "evaluation": "Trained on an earlier 90-day window, tested on the following window.",
+  "models": [
+    {
+      "model": "Rule: no order in last 90 days",
+      "AUC": 0.688,
+      "avg_precision": 0.682,
+      "precision": 0.711,
+      "recall": 0.802,
+      "F1": 0.754
+    },
+    {
+      "model": "Logistic Regression",
+      "AUC": 0.791,
+      "avg_precision": 0.815,
+      "precision": 0.677,
+      "recall": 0.922,
+      "F1": 0.781
+    },
+    {
+      "model": "Gradient Boosting",
+      "AUC": 0.795,
+      "avg_precision": 0.813,
+      "precision": 0.684,
+      "recall": 0.916,
+      "F1": 0.784
+    }
+  ],
+  "risk_bands": [
+    {
+      "band": "High risk (70%+)",
+      "customers": 2643,
+      "share_pct": 45.0,
+      "total_spend_gbp": 2213384.42
+    },
+    {
+      "band": "Medium risk (40-70%)",
+      "customers": 1469,
+      "share_pct": 25.0,
+      "total_spend_gbp": 1889166.63
+    },
+    {
+      "band": "Low risk (under 40%)",
+      "customers": 1766,
+      "share_pct": 30.0,
+      "total_spend_gbp": 13272253.2
+    }
+  ],
+  "top_at_risk_customers": [
+    {
+      "customer_id": "UK12346",
+      "churn_probability": 0.915,
+      "days_since_last_order": 325,
+      "orders": 12,
+      "total_spend_gbp": 77556.46
+    },
+    {
+      "customer_id": "UK13093",
+      "churn_probability": 0.814,
+      "days_since_last_order": 275,
+      "orders": 55,
+      "total_spend_gbp": 54144.25
+    },
+    {
+      "customer_id": "UK15749",
+      "churn_probability": 0.91,
+      "days_since_last_order": 235,
+      "orders": 3,
+      "total_spend_gbp": 44534.3
+    },
+    {
+      "customer_id": "UK15098",
+      "churn_probability": 0.925,
+      "days_since_last_order": 182,
+      "orders": 3,
+      "total_spend_gbp": 39916.5
+    },
+    {
+      "customer_id": "UK12590",
+      "churn_probability": 0.862,
+      "days_since_last_order": 211,
+      "orders": 2,
+      "total_spend_gbp": 9864.26
+    },
+    {
+      "customer_id": "UK12688",
+      "churn_probability": 0.888,
+      "days_since_last_order": 113,
+      "orders": 1,
+      "total_spend_gbp": 4873.81
+    },
+    {
+      "customer_id": "UK12752",
+      "churn_probability": 0.863,
+      "days_since_last_order": 81,
+      "orders": 1,
+      "total_spend_gbp": 4366.78
+    },
+    {
+      "customer_id": "UK16072",
+      "churn_probability": 0.7,
+      "days_since_last_order": 288,
+      "orders": 4,
+      "total_spend_gbp": 4180.09
+    },
+    {
+      "customer_id": "UK13135",
+      "churn_probability": 0.75,
+      "days_since_last_order": 196,
+      "orders": 2,
+      "total_spend_gbp": 3371.45
+    },
+    {
+      "customer_id": "UK12770",
+      "churn_probability": 0.75,
+      "days_since_last_order": 210,
+      "orders": 2,
+      "total_spend_gbp": 3246.45
+    },
+    {
+      "customer_id": "UK12967",
+      "churn_probability": 0.718,
+      "days_since_last_order": 358,
+      "orders": 3,
+      "total_spend_gbp": 2938.52
+    },
+    {
+      "customer_id": "UK13963",
+      "churn_probability": 0.719,
+      "days_since_last_order": 308,
+      "orders": 17,
+      "total_spend_gbp": 2860.57
+    },
+    {
+      "customer_id": "UK15235",
+      "churn_probability": 0.791,
+      "days_since_last_order": 217,
+      "orders": 16,
+      "total_spend_gbp": 2772.76
+    },
+    {
+      "customer_id": "UK12669",
+      "churn_probability": 0.793,
+      "days_since_last_order": 150,
+      "orders": 3,
+      "total_spend_gbp": 2744.03
+    },
+    {
+      "customer_id": "UK16499",
+      "churn_probability": 0.721,
+      "days_since_last_order": 360,
+      "orders": 8,
+      "total_spend_gbp": 2578.34
+    }
+  ]
+}

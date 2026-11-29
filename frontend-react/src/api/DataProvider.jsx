@@ -14,6 +14,7 @@ const KEYS = {
   rfm: ENDPOINTS.rfm,
   sources: ENDPOINTS.sources,
   forecastSources: ENDPOINTS.forecastSources,
+  churn: ENDPOINTS.churn,
 };
 
 const initial = Object.fromEntries(

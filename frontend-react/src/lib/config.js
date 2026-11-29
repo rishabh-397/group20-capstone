@@ -21,6 +21,7 @@ export const ENDPOINTS = {
   rfm: env.VITE_EP_RFM || "/phase2/rfm",
   sources: env.VITE_EP_SOURCES || "/phase2/sources",
   forecastSources: env.VITE_EP_FORECAST_SOURCES || "/phase2/forecast-sources",
+  churn: env.VITE_EP_CHURN || "/phase2/churn",
 };
 
 export const PALETTE = [

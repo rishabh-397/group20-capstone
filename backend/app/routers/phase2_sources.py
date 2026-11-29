@@ -75,3 +75,11 @@ def get_sources():
 def get_forecast_sources():
     with open(FORECAST_FILE) as f:
         return json.load(f)
+
+
+CHURN_FILE = Path(__file__).resolve().parent.parent / "mock_data" / "new_sources_churn.json"
+
+@router.get("/churn", summary="Churn prediction results for Online Retail II customers")
+def get_churn():
+    with open(CHURN_FILE) as f:
+        return json.load(f)

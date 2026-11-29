@@ -140,3 +140,98 @@ export function WeeklyForecastPanel() {
     </Panel>
   );
 }
+
+/** Churn prediction: who is likely to place no order in the next 90 days. */
+export function ChurnPanel() {
+  const churn = useEndpoint("churn");
+  return (
+    <Panel title="Customer churn prediction" hint="Online Retail II · next 90 days">
+      <Async endpoint={churn} what="the churn results">
+        {(data) => {
+          const bestAuc = Math.max(...data.models.map((m) => m.AUC));
+          return (
+            <>
+              <p className="footnote" style={{ marginBottom: 14 }}>
+                {data.question} {data.evaluation}
+              </p>
+
+              <h3 style={{ margin: "0 0 8px" }}>Model comparison</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th className="num">AUC</th>
+                    <th className="num">Precision</th>
+                    <th className="num">Recall</th>
+                    <th className="num">F1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.models.map((m) => (
+                    <tr key={m.model} style={m.AUC === bestAuc ? { fontWeight: 700 } : undefined}>
+                      <td>{m.model}{m.AUC === bestAuc ? " (best)" : ""}</td>
+                      <td className="num">{m.AUC.toFixed(3)}</td>
+                      <td className="num">{m.precision.toFixed(3)}</td>
+                      <td className="num">{m.recall.toFixed(3)}</td>
+                      <td className="num">{m.F1.toFixed(3)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              <h3 style={{ margin: "20px 0 8px" }}>Customers by churn risk ({fmt(data.customers_scored)} scored)</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Risk band</th>
+                    <th className="num">Customers</th>
+                    <th className="num">Share</th>
+                    <th className="num">Lifetime spend</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.risk_bands.map((b) => (
+                    <tr key={b.band}>
+                      <td>{b.band}</td>
+                      <td className="num">{fmt(b.customers)}</td>
+                      <td className="num">{b.share_pct}%</td>
+                      <td className="num">{gbp(b.total_spend_gbp)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              <h3 style={{ margin: "20px 0 8px" }}>Highest-value customers at risk</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th className="num">Churn probability</th>
+                    <th className="num">Days since last order</th>
+                    <th className="num">Orders</th>
+                    <th className="num">Lifetime spend</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.top_at_risk_customers.map((c) => (
+                    <tr key={c.customer_id}>
+                      <td>{c.customer_id}</td>
+                      <td className="num">{(c.churn_probability * 100).toFixed(0)}%</td>
+                      <td className="num">{c.days_since_last_order}</td>
+                      <td className="num">{c.orders}</td>
+                      <td className="num">{gbp(c.total_spend_gbp)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="footnote" style={{ marginTop: 14 }}>
+                AUC measures how well customers are ranked by risk (0.5 is random). Over half of customers in this dataset
+                do not return within 90 days, so risk bands are relative; use the list above to prioritise win-back offers.
+              </p>
+            </>
+          );
+        }}
+      </Async>
+    </Panel>
+  );
+}
