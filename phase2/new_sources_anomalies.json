@@ -1,0 +1,254 @@
+{
+  "method": "Each week is compared with the median of the 13 surrounding weeks (log scale). A week is flagged when it is more than 3.5 robust standard deviations away. Orders are checked with an Isolation Forest.",
+  "datasets": [
+    {
+      "key": "original",
+      "name": "Original dataset (Group 20)",
+      "currency": "INR",
+      "weeks": 259,
+      "flagged": 0,
+      "top_anomalies": []
+    },
+    {
+      "key": "online_retail",
+      "name": "Online Retail II (UCI)",
+      "currency": "GBP",
+      "weeks": 104,
+      "flagged": 5,
+      "top_anomalies": [
+        {
+          "week": "2011-01-02",
+          "actual": 0.0,
+          "expected": 154344.85,
+          "ratio": 0.0,
+          "z_score": -71.4,
+          "reason": "Sales were 0.00x the level of the surrounding weeks (lower than usual). It falls in the Christmas and New Year break."
+        },
+        {
+          "week": "2010-01-03",
+          "actual": 0.0,
+          "expected": 122446.49,
+          "ratio": 0.0,
+          "z_score": -70.0,
+          "reason": "Sales were 0.00x the level of the surrounding weeks (lower than usual). It falls in the Christmas and New Year break."
+        },
+        {
+          "week": "2010-12-26",
+          "actual": 46059.51,
+          "expected": 163116.12,
+          "ratio": 0.28,
+          "z_score": -7.6,
+          "reason": "Sales were 0.28x the level of the surrounding weeks (lower than usual). It falls in the Christmas and New Year break."
+        },
+        {
+          "week": "2009-12-27",
+          "actual": 35731.9,
+          "expected": 125493.61,
+          "ratio": 0.28,
+          "z_score": -7.5,
+          "reason": "Sales were 0.28x the level of the surrounding weeks (lower than usual). It falls in the Christmas and New Year break."
+        },
+        {
+          "week": "2011-05-01",
+          "actual": 73374.06,
+          "expected": 134930.82,
+          "ratio": 0.54,
+          "z_score": -3.6,
+          "reason": "Sales were 0.54x the level of the surrounding weeks (lower than usual)."
+        }
+      ]
+    },
+    {
+      "key": "walmart",
+      "name": "Walmart weekly (all 45 stores)",
+      "currency": "USD",
+      "weeks": 143,
+      "flagged": 7,
+      "top_anomalies": [
+        {
+          "week": "2010-12-24",
+          "actual": 80931415.6,
+          "expected": 46124800.83,
+          "ratio": 1.75,
+          "z_score": 11.2,
+          "reason": "Sales were 1.75x the level of the surrounding weeks (higher than usual). It falls in the November-December holiday shopping season."
+        },
+        {
+          "week": "2011-12-23",
+          "actual": 76998241.31,
+          "expected": 46438980.56,
+          "ratio": 1.66,
+          "z_score": 10.1,
+          "reason": "Sales were 1.66x the level of the surrounding weeks (higher than usual). It falls in the November-December holiday shopping season."
+        },
+        {
+          "week": "2010-11-26",
+          "actual": 65821003.24,
+          "expected": 45781981.89,
+          "ratio": 1.44,
+          "z_score": 7.2,
+          "reason": "Sales were 1.44x the level of the surrounding weeks (higher than usual). The week is marked as a holiday week in the data. It falls in the November-December holiday shopping season."
+        },
+        {
+          "week": "2011-11-25",
+          "actual": 66593605.26,
+          "expected": 48474224.75,
+          "ratio": 1.37,
+          "z_score": 6.3,
+          "reason": "Sales were 1.37x the level of the surrounding weeks (higher than usual). The week is marked as a holiday week in the data. It falls in the November-December holiday shopping season."
+        },
+        {
+          "week": "2010-12-17",
+          "actual": 61820799.85,
+          "expected": 45781981.89,
+          "ratio": 1.35,
+          "z_score": 6.0,
+          "reason": "Sales were 1.35x the level of the surrounding weeks (higher than usual). It falls in the November-December holiday shopping season."
+        },
+        {
+          "week": "2011-12-16",
+          "actual": 60085695.94,
+          "expected": 48474224.75,
+          "ratio": 1.24,
+          "z_score": 4.3,
+          "reason": "Sales were 1.24x the level of the surrounding weeks (higher than usual). It falls in the November-December holiday shopping season."
+        },
+        {
+          "week": "2010-12-10",
+          "actual": 55666770.39,
+          "expected": 45781981.89,
+          "ratio": 1.22,
+          "z_score": 3.9,
+          "reason": "Sales were 1.22x the level of the surrounding weeks (higher than usual). It falls in the November-December holiday shopping season."
+        }
+      ]
+    }
+  ],
+  "walmart_stores": [
+    {
+      "store_id": 17,
+      "flagged_weeks": 14,
+      "flagged_holiday_weeks": 5
+    },
+    {
+      "store_id": 4,
+      "flagged_weeks": 13,
+      "flagged_holiday_weeks": 3
+    },
+    {
+      "store_id": 10,
+      "flagged_weeks": 13,
+      "flagged_holiday_weeks": 2
+    },
+    {
+      "store_id": 45,
+      "flagged_weeks": 13,
+      "flagged_holiday_weeks": 3
+    },
+    {
+      "store_id": 21,
+      "flagged_weeks": 12,
+      "flagged_holiday_weeks": 2
+    },
+    {
+      "store_id": 25,
+      "flagged_weeks": 12,
+      "flagged_holiday_weeks": 2
+    },
+    {
+      "store_id": 35,
+      "flagged_weeks": 11,
+      "flagged_holiday_weeks": 3
+    },
+    {
+      "store_id": 12,
+      "flagged_weeks": 10,
+      "flagged_holiday_weeks": 2
+    }
+  ],
+  "walmart_holiday_check": {
+    "holiday_weeks": 10,
+    "flagged_weeks_that_are_holiday_weeks": 2,
+    "flagged_weeks_total": 7
+  },
+  "orders": {
+    "dataset": "Original dataset (Group 20)",
+    "checked": 100000,
+    "flagged_share_pct": 0.5,
+    "top": [
+      {
+        "order_id": "ORD058786",
+        "order_date": "2022-05-23",
+        "sales": 3350.81,
+        "discount_pct": 0.0,
+        "margin_pct": 29.1,
+        "quantity": 10,
+        "main_driver": "profit_margin"
+      },
+      {
+        "order_id": "ORD070148",
+        "order_date": "2019-06-05",
+        "sales": 2276.89,
+        "discount_pct": 0.0,
+        "margin_pct": 28.6,
+        "quantity": 10,
+        "main_driver": "profit_margin"
+      },
+      {
+        "order_id": "ORD098203",
+        "order_date": "2019-12-15",
+        "sales": 880.65,
+        "discount_pct": 2.0,
+        "margin_pct": 28.6,
+        "quantity": 10,
+        "main_driver": "profit_margin"
+      },
+      {
+        "order_id": "ORD095963",
+        "order_date": "2019-03-29",
+        "sales": 6181.76,
+        "discount_pct": 1.0,
+        "margin_pct": 28.5,
+        "quantity": 10,
+        "main_driver": "profit_margin"
+      },
+      {
+        "order_id": "ORD057697",
+        "order_date": "2022-02-11",
+        "sales": 49672.43,
+        "discount_pct": 2.0,
+        "margin_pct": 28.7,
+        "quantity": 10,
+        "main_driver": "profit_margin"
+      },
+      {
+        "order_id": "ORD012888",
+        "order_date": "2022-06-14",
+        "sales": 48722.16,
+        "discount_pct": 2.0,
+        "margin_pct": 28.7,
+        "quantity": 10,
+        "main_driver": "profit_margin"
+      },
+      {
+        "order_id": "ORD012692",
+        "order_date": "2022-02-17",
+        "sales": 17106.1,
+        "discount_pct": 0.0,
+        "margin_pct": 29.1,
+        "quantity": 10,
+        "main_driver": "profit_margin"
+      },
+      {
+        "order_id": "ORD027154",
+        "order_date": "2021-02-15",
+        "sales": 8238.3,
+        "discount_pct": 2.0,
+        "margin_pct": 29.2,
+        "quantity": 10,
+        "main_driver": "profit_margin"
+      }
+    ],
+    "note": "Order values in this dataset are spread almost evenly, so flagged orders sit at the edges of the range rather than being true outliers."
+  }
+}
