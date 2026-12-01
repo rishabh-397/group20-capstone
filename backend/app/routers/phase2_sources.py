@@ -83,3 +83,11 @@ CHURN_FILE = Path(__file__).resolve().parent.parent / "mock_data" / "new_sources
 def get_churn():
     with open(CHURN_FILE) as f:
         return json.load(f)
+
+
+WALMART_STORES_FILE = Path(__file__).resolve().parent.parent / "mock_data" / "new_sources_walmart_stores.json"
+
+@router.get("/walmart-stores", summary="Per-store weekly forecast results for Walmart")
+def get_walmart_stores():
+    with open(WALMART_STORES_FILE) as f:
+        return json.load(f)

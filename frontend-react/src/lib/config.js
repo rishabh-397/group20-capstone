@@ -22,6 +22,7 @@ export const ENDPOINTS = {
   sources: env.VITE_EP_SOURCES || "/phase2/sources",
   forecastSources: env.VITE_EP_FORECAST_SOURCES || "/phase2/forecast-sources",
   churn: env.VITE_EP_CHURN || "/phase2/churn",
+  walmartStores: env.VITE_EP_WALMART_STORES || "/phase2/walmart-stores",
 };
 
 export const PALETTE = [

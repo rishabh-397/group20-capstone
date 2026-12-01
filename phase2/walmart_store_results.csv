@@ -1,0 +1,6 @@
+model,WAPE_pct,median_store_MAPE_pct,chain_total_R2,stores_better_than_naive
+Naive: same week last year,5.19,4.33,0.261,0
+Naive x store growth,4.69,4.0,0.547,29
+Ridge (all stores): calendar + holiday + last year,5.21,4.41,-0.047,25
+Gradient Boosting: calendar + holiday + last year,6.02,5.3,-0.219,14
+"Gradient Boosting + temperature, fuel, CPI, unemployment",5.54,4.61,0.143,18

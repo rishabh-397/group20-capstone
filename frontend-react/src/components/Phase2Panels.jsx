@@ -235,3 +235,75 @@ export function ChurnPanel() {
     </Panel>
   );
 }
+
+/** Walmart per-store weekly forecasting: model comparison and the easiest / hardest stores. */
+export function WalmartStoresPanel() {
+  const ws = useEndpoint("walmartStores");
+  return (
+    <Panel title="Walmart forecasting by store" hint={`45 stores · last 26 weeks held out · lower error is better`}>
+      <Async endpoint={ws} what="the per-store Walmart results">
+        {(data) => {
+          const bestWape = Math.min(...data.models.map((m) => m.WAPE_pct));
+          const storeTable = (title, rows) => (
+            <div style={{ flex: 1, minWidth: 260 }}>
+              <h3 style={{ margin: "0 0 8px" }}>{title}</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Store</th>
+                    <th className="num">Baseline error</th>
+                    <th className="num">Best model error</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.store_id}>
+                      <td>Store {r.store_id}</td>
+                      <td className="num">{r.baseline_mape_pct.toFixed(2)}%</td>
+                      <td className="num">{r.best_model_mape_pct.toFixed(2)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+          return (
+            <>
+              <p className="footnote" style={{ marginBottom: 14 }}>{data.summary}</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th className="num">Total error (WAPE)</th>
+                    <th className="num">Typical store error</th>
+                    <th className="num">All-store total R²</th>
+                    <th className="num">Stores beating baseline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.models.map((m) => (
+                    <tr key={m.model} style={m.WAPE_pct === bestWape ? { fontWeight: 700 } : undefined}>
+                      <td>{m.model}{m.WAPE_pct === bestWape ? " (best)" : ""}</td>
+                      <td className="num">{m.WAPE_pct.toFixed(2)}%</td>
+                      <td className="num">{m.median_store_MAPE_pct.toFixed(2)}%</td>
+                      <td className="num">{m.chain_total_R2.toFixed(3)}</td>
+                      <td className="num">{m.stores_better_than_naive} of {data.stores}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginTop: 20 }}>
+                {storeTable("Easiest stores to forecast", data.easiest_stores)}
+                {storeTable("Hardest stores to forecast", data.hardest_stores)}
+              </div>
+              <p className="footnote" style={{ marginTop: 14 }}>
+                The growth-adjusted baseline helps most stores but is worse for a few whose recent growth was unusual.
+                The test period contains only one holiday week per store, so holiday effects are only lightly tested.
+              </p>
+            </>
+          );
+        }}
+      </Async>
+    </Panel>
+  );
+}

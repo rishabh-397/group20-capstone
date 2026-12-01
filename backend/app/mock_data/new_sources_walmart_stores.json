@@ -1,0 +1,97 @@
+{
+  "holdout_weeks": 26,
+  "stores": 45,
+  "best_model": "Naive x store growth",
+  "summary": "Per-store weekly forecasts for the last 26 weeks. Complex models and extra features did not beat a growth-adjusted seasonal baseline on this data.",
+  "models": [
+    {
+      "model": "Naive: same week last year",
+      "WAPE_pct": 5.19,
+      "median_store_MAPE_pct": 4.33,
+      "chain_total_R2": 0.261,
+      "stores_better_than_naive": 0
+    },
+    {
+      "model": "Naive x store growth",
+      "WAPE_pct": 4.69,
+      "median_store_MAPE_pct": 4.0,
+      "chain_total_R2": 0.547,
+      "stores_better_than_naive": 29
+    },
+    {
+      "model": "Ridge (all stores): calendar + holiday + last year",
+      "WAPE_pct": 5.21,
+      "median_store_MAPE_pct": 4.41,
+      "chain_total_R2": -0.047,
+      "stores_better_than_naive": 25
+    },
+    {
+      "model": "Gradient Boosting: calendar + holiday + last year",
+      "WAPE_pct": 6.02,
+      "median_store_MAPE_pct": 5.3,
+      "chain_total_R2": -0.219,
+      "stores_better_than_naive": 14
+    },
+    {
+      "model": "Gradient Boosting + temperature, fuel, CPI, unemployment",
+      "WAPE_pct": 5.54,
+      "median_store_MAPE_pct": 4.61,
+      "chain_total_R2": 0.143,
+      "stores_better_than_naive": 18
+    }
+  ],
+  "hardest_stores": [
+    {
+      "store_id": 35,
+      "baseline_mape_pct": 5.94,
+      "best_model_mape_pct": 17.54
+    },
+    {
+      "store_id": 14,
+      "baseline_mape_pct": 16.49,
+      "best_model_mape_pct": 13.07
+    },
+    {
+      "store_id": 18,
+      "baseline_mape_pct": 7.51,
+      "best_model_mape_pct": 11.47
+    },
+    {
+      "store_id": 30,
+      "baseline_mape_pct": 5.0,
+      "best_model_mape_pct": 8.97
+    },
+    {
+      "store_id": 7,
+      "baseline_mape_pct": 5.1,
+      "best_model_mape_pct": 8.59
+    }
+  ],
+  "easiest_stores": [
+    {
+      "store_id": 37,
+      "baseline_mape_pct": 2.62,
+      "best_model_mape_pct": 2.28
+    },
+    {
+      "store_id": 41,
+      "baseline_mape_pct": 7.49,
+      "best_model_mape_pct": 2.48
+    },
+    {
+      "store_id": 12,
+      "baseline_mape_pct": 3.32,
+      "best_model_mape_pct": 2.5
+    },
+    {
+      "store_id": 1,
+      "baseline_mape_pct": 4.45,
+      "best_model_mape_pct": 2.7
+    },
+    {
+      "store_id": 32,
+      "baseline_mape_pct": 2.78,
+      "best_model_mape_pct": 2.73
+    }
+  ]
+}
