@@ -1,0 +1,298 @@
+{
+ "entries": [
+  {
+   "id": "ds_original",
+   "title": "Original dataset (Group 20)",
+   "category": "Dataset",
+   "keywords": "original group 20 dataset data our data main data inr rupees orders 100000 2019 2023 categories states customers sales profit discount",
+   "answer": "The original dataset has 100,000 orders from 2019-01-01 to 2023-12-31, in rupees (INR), with 6 product categories, 24 sub-categories and 10 states. Each customer appears only once. Order values are spread almost evenly, which is why category, region and outlet barely change sales. It feeds the dashboard KPIs, Sales Analysis, discount-margin analysis, the 3 customer clusters, the monthly forecast and the anomaly check."
+  },
+  {
+   "id": "ds_retail",
+   "title": "Online Retail II (UCI)",
+   "category": "Dataset",
+   "keywords": "online retail ii uci retail uk gbp pounds invoices customers repeat 2009 2011 cleaning cancellations duplicates",
+   "answer": "Online Retail II is a public UCI dataset of a UK online retailer, covering 2009-12-01 to 2011-12-09 in pounds (GBP). After cleaning there are 36,969 invoices from 5,878 customers, and 72% of customers ordered more than once. Cleaning removed 34,335 duplicate lines, 19,104 cancellations, 6,019 lines with zero or negative quantity or price, and 228,488 lines without a Customer ID. It feeds RFM segments, churn prediction, weekly forecasting and the anomaly check."
+  },
+  {
+   "id": "ds_walmart",
+   "title": "Walmart weekly sales (Kaggle)",
+   "category": "Dataset",
+   "keywords": "walmart kaggle weekly sales stores usd dollars holiday temperature fuel price cpi unemployment 45 stores",
+   "answer": "The Walmart dataset has weekly sales for 45 stores (6,435 store-weeks) from 2010-02-05 to 2012-10-26, in US dollars. Each row also has a holiday flag, temperature, fuel price, CPI and unemployment. It has stores, not customers, so it is used only for forecasting (chain-wide and per store) and for the anomaly check."
+  },
+  {
+   "id": "ds_separate",
+   "title": "Why the three datasets are kept separate",
+   "category": "Dataset",
+   "keywords": "separate combine merge together different currencies years why not add pool sources source column",
+   "answer": "The three sources cover different years (2019-2023, 2009-2011, 2010-2012) and different currencies (INR, GBP, USD), and they describe different things (orders, invoices, store-weeks). Adding them together would be meaningless, so every analysis runs on one source at a time, and each row carries a source label."
+  },
+  {
+   "id": "ds_quality",
+   "title": "Dataset organization and cleaning",
+   "category": "Dataset",
+   "keywords": "organize sort clean cleaning dataset quality columns duplicates master table region fix standardize",
+   "answer": "The original data was organized into one master table with consistent column names, correct types, sorted by date, with no duplicates or missing values, plus a source column. We also found that every state appeared in all four regions, so region is now derived from the state. Online Retail II was cleaned by removing duplicates, cancellations, invalid prices and rows with no customer ID."
+  },
+  {
+   "id": "ds_region",
+   "title": "Why region totals differ",
+   "category": "Dataset",
+   "keywords": "region regions north south east west states different totals why sales region fix mapping",
+   "answer": "After the region fix, North has four states, West three, South two and East one, so region totals follow the number of states: about North 100.5 Cr, West 75.3 Cr, South 49.9 Cr and East 25.1 Cr. Average order value is within about 2% across regions, so regions do not perform differently per order."
+  },
+  {
+   "id": "f_dashboard",
+   "title": "Main Dashboard",
+   "category": "Feature",
+   "keywords": "dashboard kpi total sales profit margin average order value transactions leading category overview",
+   "answer": "The Main Dashboard summarizes the original dataset: total sales 250.8 Cr, 1,00,000 transactions, total profit 37.6 Cr (15% margin), average order value 25,084.4, a sales-by-category chart and the customer segments donut."
+  },
+  {
+   "id": "f_sales",
+   "title": "Sales Analysis",
+   "category": "Feature",
+   "keywords": "sales analysis category region outlet monthly trend breakdown",
+   "answer": "Sales Analysis shows sales by region and outlet, sales by category, the discount-margin breakdown and a monthly trend over 60 months, paged six months at a time. Category, region and outlet are close to flat because order values are evenly spread."
+  },
+  {
+   "id": "f_discount",
+   "title": "Discount and margin",
+   "category": "Feature",
+   "keywords": "discount margin tier profit deeper discounts signal strongest",
+   "answer": "The strongest real signal in the original data is that margin falls as discounts get deeper: about 19.1% margin on orders with 0-10% discount, down to about 10.0% at 50% or more, while average order value barely changes. Deep discounts are a margin cost, not a basket-size gain."
+  },
+  {
+   "id": "f_clusters",
+   "title": "Customer clusters (original dataset)",
+   "category": "Feature",
+   "keywords": "clusters clustering segmentation kmeans groups original dataset discount margin silhouette jumbled groups",
+   "answer": "The original dataset is grouped into 3 clusters with K-Means on discount and profit margin: Low Discount/High Margin (28,570 orders, average discount 13.4%, margin 21.7%), Mid Discount/Mid Margin (28,120, 15.4%, 13.1%) and High Discount/Low Margin (43,310, 39.2%, 11.7%). The silhouette score improved from 0.232 to 0.405. Average order value is the same in every group, so the groups describe pricing behaviour, not customer value."
+  },
+  {
+   "id": "f_rfm",
+   "title": "RFM customer segments (Online Retail II)",
+   "category": "Feature",
+   "keywords": "rfm recency frequency monetary segments champions at risk regulars active customers lapsed customers segmentation",
+   "answer": "RFM groups the 5,878 Online Retail II customers by how recently, how often and how much they buy, using K-Means (k=4). Champions are 1,203 customers (20.5%) but 74% of spend; At-risk regulars 24.8% of customers and 16.3% of spend (about 232 days since the last order); Active customers 21.5% and 6.2%; Lapsed 33.3% and 3.6%."
+  },
+  {
+   "id": "f_forecast_monthly",
+   "title": "Monthly sales forecast (original dataset)",
+   "category": "Feature",
+   "keywords": "forecast forecasting monthly prediction future sales linear regression sarima seasonal baseline model comparison r2 mape",
+   "answer": "The monthly forecast on the original data was tested on 12 held-out months. A simple same-month-last-year guess scored best (R2 0.681, error 1.58%), ahead of SARIMA (0.641, 1.63%), our Phase 1 linear regression (0.612, 1.98%), days-in-month only (0.327) and gradient boosting (0.232). The forward forecast for Jan-Mar 2024 is about 4.07 Cr, 3.92 Cr and 4.34 Cr."
+  },
+  {
+   "id": "f_forecast_weekly",
+   "title": "Weekly forecasting on the new datasets",
+   "category": "Feature",
+   "keywords": "weekly forecast walmart online retail gradient boosting ridge baseline holdout 26 weeks",
+   "answer": "Weekly forecasts were tested on the last 26 weeks. On Walmart (chain total) the same-week-last-year baseline is best (error 2.50%). On Online Retail II gradient boosting is slightly better than the baseline (R2 0.363 vs 0.353, error 16.7% vs 18.7%). Complex models help little with only two years of weekly history."
+  },
+  {
+   "id": "f_stores",
+   "title": "Walmart forecasting by store",
+   "category": "Feature",
+   "keywords": "store stores per store walmart growth forecast hardest easiest stores wape",
+   "answer": "Each of the 45 Walmart stores was forecast for the last 26 weeks. The best method was last year's sales scaled by each store's recent growth: total error 4.69% against 5.19% for the plain baseline, and better for 29 of 45 stores. It is worse for a few stores whose recent growth was unusual. Models with temperature, fuel price, CPI and unemployment did not help."
+  },
+  {
+   "id": "f_churn",
+   "title": "Customer churn prediction",
+   "category": "Feature",
+   "keywords": "churn prediction leave customers win back at risk will customer return next 90 days auc recall",
+   "answer": "The churn model predicts whether an Online Retail II customer who has bought before will place no order in the next 90 days. It was trained on one time window and tested on the next. Gradient boosting scores AUC 0.795 and logistic regression 0.791, against 0.688 for a simple 'no order in 90 days' rule, and it catches about 92% of customers who did not return. Precision is about 68%, similar to the rule. 2,643 of 5,878 customers are high risk (45%) but hold only about 13% of lifetime spend."
+  },
+  {
+   "id": "f_anomaly",
+   "title": "Unusual weeks and orders",
+   "category": "Feature",
+   "keywords": "anomaly anomalies unusual outlier detection weeks isolation forest spikes dips christmas holiday",
+   "answer": "The same method checks all three datasets: each week is compared with the median of the 13 surrounding weeks and flagged if it is more than 3.5 robust standard deviations away. Result: 0 of 259 weeks flagged in the original data (it is very even), 5 of 104 on Online Retail II (mostly the Christmas and New Year break) and 7 of 143 on Walmart (all in the November-December shopping season). Original-dataset orders are checked with an Isolation Forest."
+  },
+  {
+   "id": "f_insights",
+   "title": "Insights and Recommendations",
+   "category": "Feature",
+   "keywords": "insights recommendations business advice discount policy actions",
+   "answer": "The Insights page turns the results into recommendations: cap discounts on the high-discount, low-margin group, set discount policy by tier rather than one blanket rule, and protect the low-discount, high-margin group, which earns the most total profit. Findings are generated from the live API responses."
+  },
+  {
+   "id": "f_sources",
+   "title": "Data sources panel",
+   "category": "Feature",
+   "keywords": "data sources panel rows period currency which sources",
+   "answer": "The Data sources table on the Segmentation page lists each source with its rows, number of customers or stores, period and currency, read live from the database."
+  },
+  {
+   "id": "m_kmeans",
+   "title": "K-Means clustering and silhouette",
+   "category": "Method",
+   "keywords": "kmeans k means clustering silhouette score davies bouldin gmm hierarchical",
+   "answer": "K-Means groups rows into k clusters by distance. We compared K-Means, Gaussian Mixture and hierarchical clustering for k=2 to 7 using the silhouette score (higher is better, up to 1) and the Davies-Bouldin index (lower is better). K-Means was best in both datasets."
+  },
+  {
+   "id": "m_baseline",
+   "title": "Why a baseline matters",
+   "category": "Method",
+   "keywords": "baseline naive seasonal same week last year compare benchmark why",
+   "answer": "A baseline is a simple guess every model must beat. Here the baseline is 'same week (or month) last year'. It is hard to beat on data with a stable yearly pattern, so we report every model against it, including cases where the baseline wins."
+  },
+  {
+   "id": "m_metrics",
+   "title": "Error measures: R2, MAE, MAPE, WAPE, AUC",
+   "category": "Method",
+   "keywords": "r2 mae mape wape auc precision recall f1 metrics error measure accuracy",
+   "answer": "R2 is the share of variation explained (1 is perfect, 0 is no better than the average, negative is worse). MAE is the average error in currency; MAPE and WAPE are errors as a percentage of actual sales. For churn, AUC measures how well customers are ranked by risk (0.5 is random), precision is the share of predicted churners who really left, and recall is the share of real churners found."
+  },
+  {
+   "id": "m_holdout",
+   "title": "Honest testing: holdout windows",
+   "category": "Method",
+   "keywords": "holdout test train validation time window honest evaluation leakage",
+   "answer": "Every model is trained on earlier data and tested on a later period it has never seen: the last 12 months for monthly forecasts, the last 26 weeks for weekly forecasts, and a later 90-day window for churn."
+  },
+  {
+   "id": "l_even",
+   "title": "Why the original data shows little difference",
+   "category": "Limitation",
+   "keywords": "limitation flat even uniform no difference categories why same similar noise synthetic",
+   "answer": "In the original dataset, order values, categories, regions and outlets are spread almost evenly, with one order per customer. We report this as found rather than forcing differences. That is why the real value comes from the extra datasets and from the discount-margin relationship."
+  },
+  {
+   "id": "l_data",
+   "title": "Limits of the new datasets",
+   "category": "Limitation",
+   "keywords": "limitation short history holiday weeks few years gbp usd limits caveat",
+   "answer": "Online Retail II and Walmart each cover only about two to three years, so yearly patterns are learned from few cycles. The Walmart test period has only one holiday week per store, so holiday effects are lightly tested. Online Retail II has no discount or profit columns, and amounts stay in their own currency."
+  },
+  {
+   "id": "l_ai",
+   "title": "Use of AI tools",
+   "category": "Limitation",
+   "keywords": "ai artificial intelligence claude tools disclosure used generated code help",
+   "answer": "Parts of the code and documentation were developed with AI assistance, as stated in the team's AI usage disclosure. All results were run on the project data and checked against the database and result files. This guide is a search over text written by the team, not a generative chatbot."
+  },
+  {
+   "id": "h_stack",
+   "title": "Technology used",
+   "category": "How it works",
+   "keywords": "technology stack tools fastapi postgresql react vite python architecture backend frontend api",
+   "answer": "Data is stored in PostgreSQL. A FastAPI backend serves REST endpoints under /api/v1, and a React 18 (Vite) frontend shows the dashboard. Analysis scripts in Python (pandas, scikit-learn, statsmodels) are in the phase2 folder; results are loaded into the database or saved as JSON files that the API serves."
+  },
+  {
+   "id": "h_endpoints",
+   "title": "API endpoints",
+   "category": "How it works",
+   "keywords": "api endpoints urls rest routes kpis sales segmentation forecast phase2 rfm churn anomalies",
+   "answer": "Main endpoints: /kpis/, /sales/overview, /sales/discount-margin, /segmentation/, /forecast/. Phase 2 endpoints: /phase2/rfm, /phase2/sources, /phase2/forecast-sources, /phase2/churn, /phase2/walmart-stores, /phase2/anomalies and /phase2/guide."
+  },
+  {
+   "id": "h_run",
+   "title": "How to run the project",
+   "category": "How it works",
+   "keywords": "run start install setup how to run uvicorn npm backend frontend database load",
+   "answer": "Start PostgreSQL, then in the backend folder run 'uvicorn app.main:app --reload'. In the frontend-react folder run 'npm run dev' and open http://localhost:5173. Data is loaded with 'python db/load_data.py' and 'python db/load_phase2.py'. The analysis scripts are run from the phase2 folder."
+  },
+  {
+   "id": "h_phase2",
+   "title": "What Phase 2 changed",
+   "category": "How it works",
+   "keywords": "phase 2 changes supervisor requests madam organize more data sources jumbled groups model performance other datasets",
+   "answer": "Supervisor requests and our answers: organize the dataset (master table, region fix); more data and sources (Online Retail II and Walmart); remove jumbled groups (new clusters on discount and margin, RFM on repeat customers); improve model performance (baseline comparisons, churn model, per-store forecasting); try datasets from well-known sites (UCI and Kaggle)."
+  }
+ ],
+ "matrix": {
+  "columns": [
+   "Original (Group 20)",
+   "Online Retail II",
+   "Walmart"
+  ],
+  "rows": [
+   {
+    "feature": "Dashboard and Sales Analysis",
+    "uses": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "feature": "Discount-margin analysis",
+    "uses": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "feature": "Customer clusters (discount and margin)",
+    "uses": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "feature": "RFM customer segments",
+    "uses": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "feature": "Churn prediction",
+    "uses": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "feature": "Monthly forecast",
+    "uses": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "feature": "Weekly forecasting",
+    "uses": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "feature": "Forecasting by store",
+    "uses": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "feature": "Unusual weeks and orders",
+    "uses": [
+     true,
+     true,
+     true
+    ]
+   }
+  ]
+ },
+ "suggestions": [
+  "What is RFM?",
+  "Which dataset is used for churn?",
+  "Why are regions different?",
+  "What does Walmart contain?",
+  "Which model is best?",
+  "How do I run the project?",
+  "Is AI used in this project?",
+  "What are the limits?"
+ ]
+}

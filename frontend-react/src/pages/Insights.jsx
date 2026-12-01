@@ -1,5 +1,6 @@
 import { useData, useEndpoint } from "../api/DataProvider.jsx";
 import Panel from "../components/Panel.jsx";
+import { GuidePanel } from "../components/Phase2Panels.jsx";
 import { discountMarginSeries, segmentSeries } from "../lib/selectors.js";
 import { count, money, pct } from "../lib/format.js";
 
@@ -96,6 +97,7 @@ export default function Insights() {
           </div>
         ))}
       </Panel>
+      <GuidePanel />
     </>
   );
 }

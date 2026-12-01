@@ -4,7 +4,7 @@ import { Async, Empty, Pending } from "../components/States.jsx";
 import Panel from "../components/Panel.jsx";
 import KpiBand from "../components/KpiBand.jsx";
 import LineChart from "../components/charts/LineChart.jsx";
-import { WalmartStoresPanel, WeeklyForecastPanel } from "../components/Phase2Panels.jsx";
+import { AnomalyPanel, WalmartStoresPanel, WeeklyForecastPanel } from "../components/Phase2Panels.jsx";
 import { forecastSeries } from "../lib/selectors.js";
 import { looksLikePlaceholder } from "../lib/normalize.js";
 import { count, money, pct } from "../lib/format.js";
@@ -163,6 +163,7 @@ function ForecastBody({
       )}
       <WeeklyForecastPanel />
       <WalmartStoresPanel />
+      <AnomalyPanel />
     </>
   );
 }

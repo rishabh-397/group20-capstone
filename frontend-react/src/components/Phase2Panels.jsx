@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { fetchJSON } from "../api/client.js";
 import { useEndpoint } from "../api/DataProvider.jsx";
 import { Async } from "./States.jsx";
 import Panel from "./Panel.jsx";
@@ -42,6 +44,78 @@ export function SourcesPanel() {
         )}
       </Async>
     </Panel>
+  );
+}
+
+export function GuidePanel() {
+  const [q, setQ] = useState("");
+  const [res, setRes] = useState(null);
+  const [ov, setOv] = useState(null);
+  const [err, setErr] = useState("");
+
+  useEffect(() => {
+    fetchJSON("/phase2/guide/overview").then(setOv).catch((e) => setErr(e.message));
+  }, []);
+
+  const ask = (text) => {
+    setQ(text);
+    setErr("");
+    fetchJSON("/phase2/guide?q=" + encodeURIComponent(text))
+      .then(setRes)
+      .catch((e) => setErr(e.message));
+  };
+
+  const box = { border: "1px solid rgba(128,128,128,0.35)", borderRadius: 8, padding: 12, marginTop: 10 };
+  const chip = { border: "1px solid rgba(128,128,128,0.5)", borderRadius: 16, padding: "4px 10px",
+                 background: "transparent", color: "inherit", cursor: "pointer", marginRight: 6, marginBottom: 6 };
+  const cell = { padding: "6px 12px", textAlign: "left", whiteSpace: "nowrap" };
+
+  return (
+    <section style={{ marginTop: 24 }}>
+      <h2>Project Guide</h2>
+      <p style={{ opacity: 0.75 }}>
+        Ask about any dataset, feature or method. Answers come from a knowledge base written by the team.
+      </p>
+      <form onSubmit={(e) => { e.preventDefault(); ask(q); }}>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. What is RFM?"
+               style={{ width: "70%", padding: 8 }} />
+        <button type="submit" style={{ ...chip, marginLeft: 8 }}>Ask</button>
+      </form>
+      <div style={{ marginTop: 10 }}>
+        {(ov?.suggestions || []).map((s) => (
+          <button key={s} style={chip} onClick={() => ask(s)}>{s}</button>
+        ))}
+      </div>
+      {err && <p>Could not load the guide: {err}</p>}
+      {res && res.results.length === 0 && <p>No match found. Try another word, for example "churn" or "Walmart".</p>}
+      {res && res.results.map((r) => (
+        <div key={r.id} style={box}>
+          <strong>{r.title}</strong> <span style={{ opacity: 0.6 }}>· {r.category}</span>
+          <p style={{ margin: "6px 0 0" }}>{r.answer}</p>
+        </div>
+      ))}
+      {ov && (
+        <div style={{ marginTop: 18, overflowX: "auto" }}>
+          <h3>Which dataset feeds which feature</h3>
+          <table style={{ borderCollapse: "collapse" }}>
+            <thead>
+              <tr>
+                <th style={cell}>Feature</th>
+                {ov.matrix.columns.map((c) => <th key={c} style={cell}>{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {ov.matrix.rows.map((r) => (
+                <tr key={r.feature}>
+                  <td style={cell}>{r.feature}</td>
+                  {r.uses.map((u, i) => <td key={i} style={cell}>{u ? "✓" : "–"}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -300,6 +374,126 @@ export function WalmartStoresPanel() {
                 The growth-adjusted baseline helps most stores but is worse for a few whose recent growth was unusual.
                 The test period contains only one holiday week per store, so holiday effects are only lightly tested.
               </p>
+            </>
+          );
+        }}
+      </Async>
+    </Panel>
+  );
+}
+
+const SYMBOL = { INR: "₹", GBP: "£", USD: "$" };
+const cur = (v, c) => (SYMBOL[c] || "") + Math.round(Number(v)).toLocaleString(c === "INR" ? "en-IN" : "en-GB");
+
+/** Unusual weeks and orders, same detection method on all three datasets. */
+export function AnomalyPanel() {
+  const an = useEndpoint("anomalies");
+  const [tab, setTab] = useState("online_retail");
+  return (
+    <Panel title="Unusual weeks and orders" hint="automatic detection · same method on all three datasets">
+      <Async endpoint={an} what="the anomaly results">
+        {(data) => {
+          const ds = data.datasets.find((d) => d.key === tab) || data.datasets[0];
+          return (
+            <>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
+                {data.datasets.map((d) => (
+                  <button key={d.key} type="button" className="btn" disabled={d.key === ds.key} onClick={() => setTab(d.key)}>
+                    {d.name}
+                  </button>
+                ))}
+              </div>
+              <p className="footnote" style={{ marginBottom: 14 }}>{data.method}</p>
+              <h3 style={{ margin: "0 0 8px" }}>{ds.flagged} of {ds.weeks} weeks flagged as unusual</h3>
+
+              {ds.top_anomalies.length ? (
+                <table>
+                  <thead>
+                    <tr>
+                      <th style={{ whiteSpace: "nowrap" }}>Week ending</th>
+                      <th className="num" style={{ paddingLeft: 20 }}>Actual</th>
+                      <th className="num" style={{ paddingLeft: 20 }}>Expected</th>
+                      <th className="num" style={{ paddingLeft: 20, whiteSpace: "nowrap" }}>vs normal</th>
+                      <th style={{ paddingLeft: 20 }}>Reason</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ds.top_anomalies.map((a) => (
+                      <tr key={a.week}>
+                        <td style={{ whiteSpace: "nowrap" }}>{a.week}</td>
+                        <td className="num" style={{ paddingLeft: 20 }}>{cur(a.actual, ds.currency)}</td>
+                        <td className="num" style={{ paddingLeft: 20 }}>{cur(a.expected, ds.currency)}</td>
+                        <td className="num" style={{ paddingLeft: 20, whiteSpace: "nowrap" }}>{a.ratio === null ? "n/a" : `${a.ratio}x`}</td>
+                        <td style={{ paddingLeft: 20 }}>{a.reason}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <p className="footnote">
+                  No week stands out in this dataset: weekly sales are very even, so there is nothing unusual to report.
+                </p>
+              )}
+
+              {ds.key === "walmart" && (
+                <>
+                  <h3 style={{ margin: "20px 0 8px" }}>Stores with the most unusual weeks</h3>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Store</th>
+                        <th className="num">Flagged weeks</th>
+                        <th className="num">of which holiday weeks</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.walmart_stores.map((s) => (
+                        <tr key={s.store_id}>
+                          <td>Store {s.store_id}</td>
+                          <td className="num">{s.flagged_weeks}</td>
+                          <td className="num">{s.flagged_holiday_weeks}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="footnote" style={{ marginTop: 14 }}>
+                    Chain level: {data.walmart_holiday_check.flagged_weeks_that_are_holiday_weeks} of the{" "}
+                    {data.walmart_holiday_check.flagged_weeks_total} flagged weeks carry the data's holiday flag
+                    ({data.walmart_holiday_check.holiday_weeks} holiday weeks in total).
+                  </p>
+                </>
+              )}
+
+              {ds.key === "original" && (
+                <>
+                  <h3 style={{ margin: "20px 0 8px" }}>Most unusual orders ({fmt(data.orders.checked)} checked)</h3>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Order</th>
+                        <th>Date</th>
+                        <th className="num">Sales</th>
+                        <th className="num">Discount</th>
+                        <th className="num">Margin</th>
+                        <th className="num">Quantity</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.orders.top.map((o) => (
+                        <tr key={o.order_id}>
+                          <td>{o.order_id}</td>
+                          <td>{o.order_date}</td>
+                          <td className="num">{cur(o.sales, "INR")}</td>
+                          <td className="num">{o.discount_pct}%</td>
+                          <td className="num">{o.margin_pct}%</td>
+                          <td className="num">{o.quantity}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="footnote" style={{ marginTop: 14 }}>{data.orders.note}</p>
+                </>
+              )}
             </>
           );
         }}
