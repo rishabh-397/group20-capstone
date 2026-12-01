@@ -90,15 +90,30 @@ breakdown as either an array of objects or an object map. A mismatch shows a
 | Forecasting | `/forecast/` | `history[]`, `forecast[]` of `{ period, sales }` |
 | Discount margin | `/sales/discount-margin` | `discount_tier`, `avg_margin_pct`, `avg_order_value`, `orders` (strongest real signal in the dataset) |
 
-## Waiting on
+## Status
 
-- `monthly_trend` on `/sales/overview` — chart built, shows a pending note until it arrives (Eklavya)
-- Real forecast values — page built, shows a pending note until the model is re-run (Kalpaang)
-- An `/insights/` endpoint — that page currently derives findings client-side from the sales
-  and segmentation responses, with static recommendation copy
+- `monthly_trend` on `/sales/overview` and the real forecast values are now live.
+- The Insights page still derives its main findings client-side from the sales and segmentation responses, with static recommendation copy. It also shows anomalies and the Project Guide from the Phase 2 endpoints.
 
 ## Known limitation
 
 Sort and top-N filters run client-side on the returned aggregates. Real cross-filtering
 (category × region × outlet) needs query-param support on `/sales/overview`, since the
 current response is pre-aggregated and can't be sliced in the browser.
+
+## Phase 2 additions
+
+New panels live in `src/components/Phase2Panels.jsx` and read the `/phase2/...` endpoints through `useEndpoint` (keys are registered in `lib/config.js` and `api/DataProvider.jsx`).
+
+| Page | Panel | Endpoint key | Dataset |
+|---|---|---|---|
+| Segmentation | SourcesPanel | `sources` | all three sources |
+| Segmentation | RfmPanel | `rfm` | Online Retail II |
+| Segmentation | ChurnPanel | `churn` | Online Retail II |
+| Forecasting | WeeklyForecastPanel | `forecastSources` | Online Retail II, Walmart |
+| Forecasting | WalmartStoresPanel | `walmartStores` | Walmart |
+| Insights | AnomalyPanel | `anomalies` | all three sources |
+| Insights | GuidePanel | calls `/phase2/guide` directly with `fetchJSON` | project knowledge base |
+
+The three datasets use different currencies (INR, GBP, USD), so each panel formats amounts in its own currency and never adds them together.
+The Segmentation and Forecasting pages also show results from the new cluster model (3 clusters on discount and margin) and the 5-row model comparison table.
