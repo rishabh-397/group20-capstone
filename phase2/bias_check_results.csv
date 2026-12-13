@@ -1,0 +1,9 @@
+dataset,model,weeks_scored,bias,bias_pct,MAE,MAPE_pct,R2,add_bias,add_bias_pct,add_MAE,add_MAPE_pct,add_R2,scale_bias,scale_bias_pct,scale_MAE,scale_MAPE_pct,scale_R2
+Walmart weekly (USD),Naive: same week last year,13,703818,1.52,940405,2.04,0.416,-492591,-1.06,845978,1.83,0.532,-475431,-1.03,868027,1.88,0.519
+Walmart weekly (USD),Naive: last 4-week average,13,-933458,-2.02,1272914,2.83,-0.402,-1156021,-2.5,1313595,2.93,-0.617,-1156021,-2.5,1313595,2.93,-0.617
+Walmart weekly (USD),Ridge: trend + yearly cycle + holiday,13,1522926,3.29,1918152,4.13,-1.314,672069,1.45,1509930,3.25,-0.452,705446,1.52,1546652,3.33,-0.507
+Walmart weekly (USD),Gradient Boosting (+ last-year lag),13,732754,1.58,1424135,3.08,-0.138,-1020506,-2.2,1174866,2.57,-0.371,-1015307,-2.19,1179958,2.57,-0.412
+Online Retail II weekly (GBP),Naive: same week last year,13,18412,7.02,54828,20.77,-1.044,9313,3.55,53860,20.67,-0.955,2006,0.76,55741,21.71,-1.028
+Online Retail II weekly (GBP),Naive: last 4-week average,13,102649,39.14,102649,36.95,-3.717,117914,44.97,117914,42.98,-4.904,117914,44.97,117914,42.98,-4.904
+Online Retail II weekly (GBP),Ridge: trend + yearly cycle + holiday,13,37599,14.34,53158,18.11,-1.276,26194,9.99,50526,17.47,-1.019,18324,6.99,51664,18.17,-0.995
+Online Retail II weekly (GBP),Gradient Boosting (+ last-year lag),13,52176,19.9,53837,18.11,-1.057,71594,27.3,71594,24.95,-1.904,77087,29.4,77087,27.09,-2.165

@@ -1,0 +1,5 @@
+dataset,model,weeks_scored,bias_pct,MAPE_pct,MAE,R2
+Walmart weekly (USD),Naive: same week last year,26,2.03,2.5,1181619,0.261
+Walmart weekly (USD),Naive x growth (growth = 1.026),26,-0.49,2.04,961558,0.547
+Online Retail II weekly (GBP),Naive: same week last year,26,6.77,18.67,39371,0.353
+Online Retail II weekly (GBP),Naive x growth (growth = 0.931),26,13.2,20.42,43964,0.271
