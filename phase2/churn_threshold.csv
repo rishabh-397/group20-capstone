@@ -1,0 +1,4 @@
+missed_leaver_costs_R_wasted_contacts,best_alert_level,customers_flagged,precision,recall,wasted_contacts,missed_leavers,total_cost,cost_at_0.5
+2,0.45,4217,0.668,0.942,1400,172,1744,1772
+5,0.15,4863,0.609,0.99,1903,29,2048,2465
+10,0.1,4951,0.6,0.994,1979,17,2149,3620

@@ -1,0 +1,52 @@
+source,check,column,value,note
+Original (Group 20),rows,,100000,
+Original (Group 20),columns,,23,
+Original (Group 20),cells with a missing value,,0,share of all cells: 0.000%
+Original (Group 20),fully duplicated rows,,0,
+Original (Group 20),repeated order_id,order_id,0,
+Original (Group 20),first date,order_date,2019-01-01,
+Original (Group 20),last date,order_date,2023-12-31,
+Original (Group 20),zero or negative values,sales,0,
+Original (Group 20),outliers (outside 1.5 x IQR),sales,0,0.00% of rows
+Original (Group 20),zero or negative values,quantity,0,
+Original (Group 20),outliers (outside 1.5 x IQR),quantity,0,0.00% of rows
+Original (Group 20),zero or negative values,profit_margin,0,
+Original (Group 20),outliers (outside 1.5 x IQR),profit_margin,0,0.00% of rows
+Original (Group 20),discount outside 0 to 1,discount,0,
+Original (Group 20),customers with exactly one order,customer_id,100000,of 100000 customers
+Original (Group 20),states mapped to more than one region (original column),region_original,10,of 10 states
+Original (Group 20),states mapped to more than one region (fixed column),region,0,of 10 states
+Online Retail II (after cleaning),columns that do not apply to this source (all empty),,15,"sales_date, age, segment, state, region, region_original, city_type, outlet_type, category, sub_category, product_id, product_name, discount, profit, profit_margin"
+Online Retail II (after cleaning),rows,,36969,
+Online Retail II (after cleaning),columns,,11,
+Online Retail II (after cleaning),cells with a missing value,,0,share of all cells: 0.000%
+Online Retail II (after cleaning),fully duplicated rows,,0,
+Online Retail II (after cleaning),repeated order_id,order_id,0,
+Online Retail II (after cleaning),first date,order_date,2009-12-01,
+Online Retail II (after cleaning),last date,order_date,2011-12-09,
+Online Retail II (after cleaning),zero or negative values,sales,0,
+Online Retail II (after cleaning),outliers (outside 1.5 x IQR),sales,2907,7.86% of rows
+Online Retail II (after cleaning),zero or negative values,quantity,0,
+Online Retail II (after cleaning),outliers (outside 1.5 x IQR),quantity,2745,7.43% of rows
+Online Retail II (after cleaning),share of total spend from the top 1% of customers,sales,31.8,58 customers
+Online Retail II (after cleaning),customers with more than one invoice,customer_id,72.4,percent of customers
+Walmart (after cleaning),rows,,6435,
+Walmart (after cleaning),columns,,10,
+Walmart (after cleaning),cells with a missing value,,0,share of all cells: 0.000%
+Walmart (after cleaning),fully duplicated rows,,0,
+Walmart (after cleaning),first date,week_date,2010-02-05,
+Walmart (after cleaning),last date,week_date,2012-10-26,
+Walmart (after cleaning),zero or negative values,weekly_sales,0,
+Walmart (after cleaning),outliers (outside 1.5 x IQR),weekly_sales,34,0.53% of rows
+Walmart (after cleaning),repeated store and week,"store_id, week_date",0,
+Walmart (after cleaning),weeks per store (min to max),store_id,143 to 143,45 stores
+Walmart (after cleaning),weeks that are not exactly 7 days after the previous week,week_date,0,
+Walmart (before cleaning),rows,,6435,
+Walmart (before cleaning),cells with a missing value,,0,
+Walmart (before cleaning),fully duplicated rows,,0,
+Walmart (before cleaning),zero or negative weekly sales,weekly_sales,0,
+Online Retail II (before cleaning),rows (invoice lines),,1067371,
+Online Retail II (before cleaning),fully duplicated lines,,34335,
+Online Retail II (before cleaning),lines without a customer ID,customer_id,243007,22.8% of lines
+Online Retail II (before cleaning),cancellation lines (invoice starts with C),invoiceno,19494,
+Online Retail II (before cleaning),lines with zero or negative quantity or price,"quantity, unit_price",25700,

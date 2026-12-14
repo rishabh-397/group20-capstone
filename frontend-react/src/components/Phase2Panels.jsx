@@ -280,7 +280,7 @@ export function ChurnPanel() {
                 <thead>
                   <tr>
                     <th>Customer</th>
-                    <th className="num">Churn probability</th>
+                    <th className="num">Risk score</th>
                     <th className="num">Days since last order</th>
                     <th className="num">Orders</th>
                     <th className="num">Lifetime spend</th>
@@ -290,7 +290,7 @@ export function ChurnPanel() {
                   {data.top_at_risk_customers.map((c) => (
                     <tr key={c.customer_id}>
                       <td>{c.customer_id}</td>
-                      <td className="num">{(c.churn_probability * 100).toFixed(0)}%</td>
+                      <td className="num">{Number(c.churn_probability).toFixed(2)}</td>
                       <td className="num">{c.days_since_last_order}</td>
                       <td className="num">{c.orders}</td>
                       <td className="num">{gbp(c.total_spend_gbp)}</td>

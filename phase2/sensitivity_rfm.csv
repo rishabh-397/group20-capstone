@@ -1,0 +1,4 @@
+version,customers,champions,champions_pct_of_customers,champions_pct_of_spend,"agreement_with_as_is (ARI, 1 = same)",silhouette
+as is,5878,1203,20.5,74.0,1.0,0.367
+capped at 99th percentile,5878,1229,20.9,74.3,0.98,0.37
+top 1% of customers removed,5820,1272,21.9,65.9,0.912,0.37

@@ -1,0 +1,4 @@
+version,Brier_score,avg_gap_pts_ECE,avg_predicted_churn_pct,AUC
+Not corrected,0.2023,10.4,66.7,0.767
+Platt scaling,0.2068,12.2,68.8,0.767
+Isotonic regression,0.2067,12.3,68.9,0.767

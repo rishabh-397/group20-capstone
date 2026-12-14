@@ -1,0 +1,7 @@
+version,model,customers_tested,AUC,precision,recall
+as is,Logistic Regression,5281,0.791,0.677,0.922
+as is,Gradient Boosting,5281,0.795,0.684,0.916
+capped at 99th percentile,Logistic Regression,5281,0.791,0.677,0.922
+capped at 99th percentile,Gradient Boosting,5281,0.794,0.685,0.914
+top 1% of customers removed,Logistic Regression,5223,0.788,0.678,0.922
+top 1% of customers removed,Gradient Boosting,5223,0.788,0.684,0.913
