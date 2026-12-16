@@ -1,0 +1,3 @@
+version,total_spend,champions,champions_pct_of_customers,champions_pct_of_spend,silhouette,agreement_ARI,champions_overlap
+dropped (as used now),17374804,1195,20.3,73.9,0.365,1.0,1.0
+netted (returns subtracted),16382628,1210,20.6,74.2,0.358,0.931,0.978
