@@ -24,6 +24,7 @@ export const ENDPOINTS = {
   churn: env.VITE_EP_CHURN || "/phase2/churn",
   walmartStores: env.VITE_EP_WALMART_STORES || "/phase2/walmart-stores",
   anomalies: env.VITE_EP_ANOMALIES || "/phase2/anomalies",
+  quality: env.VITE_EP_QUALITY || "/phase2/quality",
 };
 
 export const PALETTE = [

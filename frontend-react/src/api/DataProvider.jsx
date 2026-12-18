@@ -17,6 +17,7 @@ const KEYS = {
   churn: ENDPOINTS.churn,
   walmartStores: ENDPOINTS.walmartStores,
   anomalies: ENDPOINTS.anomalies,
+  quality: ENDPOINTS.quality,
 };
 
 const initial = Object.fromEntries(

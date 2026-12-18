@@ -101,6 +101,14 @@ def get_anomalies():
         return json.load(f)
 
 
+QUALITY_FILE = Path(__file__).resolve().parent.parent / "mock_data" / "new_sources_quality.json"
+
+@router.get("/quality", summary="Data quality checks for each dataset")
+def get_quality():
+    with open(QUALITY_FILE) as f:
+        return json.load(f)
+
+
 import math
 import re
 

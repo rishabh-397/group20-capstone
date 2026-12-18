@@ -1,0 +1,336 @@
+{
+  "note": "Each dataset was checked for missing values, duplicates and outliers (outside 1.5 x IQR). Outliers are kept when they are real events, for example Walmart holiday weeks, and removed only when they are errors. Run on 14 Dec 2026.",
+  "sources": [
+    {
+      "name": "Original (Group 20)",
+      "checks": [
+        {
+          "check": "rows",
+          "column": "",
+          "value": "100000",
+          "note": ""
+        },
+        {
+          "check": "columns",
+          "column": "",
+          "value": "23",
+          "note": ""
+        },
+        {
+          "check": "cells with a missing value",
+          "column": "",
+          "value": "0",
+          "note": "share of all cells: 0.000%"
+        },
+        {
+          "check": "fully duplicated rows",
+          "column": "",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "repeated order_id",
+          "column": "order_id",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "first date",
+          "column": "order_date",
+          "value": "2019-01-01",
+          "note": ""
+        },
+        {
+          "check": "last date",
+          "column": "order_date",
+          "value": "2023-12-31",
+          "note": ""
+        },
+        {
+          "check": "zero or negative values",
+          "column": "sales",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "outliers (outside 1.5 x IQR)",
+          "column": "sales",
+          "value": "0",
+          "note": "0.00% of rows"
+        },
+        {
+          "check": "zero or negative values",
+          "column": "quantity",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "outliers (outside 1.5 x IQR)",
+          "column": "quantity",
+          "value": "0",
+          "note": "0.00% of rows"
+        },
+        {
+          "check": "zero or negative values",
+          "column": "profit_margin",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "outliers (outside 1.5 x IQR)",
+          "column": "profit_margin",
+          "value": "0",
+          "note": "0.00% of rows"
+        },
+        {
+          "check": "discount outside 0 to 1",
+          "column": "discount",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "customers with exactly one order",
+          "column": "customer_id",
+          "value": "100000",
+          "note": "of 100000 customers"
+        },
+        {
+          "check": "states mapped to more than one region (original column)",
+          "column": "region_original",
+          "value": "10",
+          "note": "of 10 states"
+        },
+        {
+          "check": "states mapped to more than one region (fixed column)",
+          "column": "region",
+          "value": "0",
+          "note": "of 10 states"
+        }
+      ]
+    },
+    {
+      "name": "Online Retail II (after cleaning)",
+      "checks": [
+        {
+          "check": "columns that do not apply to this source (all empty)",
+          "column": "",
+          "value": "15",
+          "note": "sales_date, age, segment, state, region, region_original, city_type, outlet_type, category, sub_category, product_id, product_name, discount, profit, profit_margin"
+        },
+        {
+          "check": "rows",
+          "column": "",
+          "value": "36969",
+          "note": ""
+        },
+        {
+          "check": "columns",
+          "column": "",
+          "value": "11",
+          "note": ""
+        },
+        {
+          "check": "cells with a missing value",
+          "column": "",
+          "value": "0",
+          "note": "share of all cells: 0.000%"
+        },
+        {
+          "check": "fully duplicated rows",
+          "column": "",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "repeated order_id",
+          "column": "order_id",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "first date",
+          "column": "order_date",
+          "value": "2009-12-01",
+          "note": ""
+        },
+        {
+          "check": "last date",
+          "column": "order_date",
+          "value": "2011-12-09",
+          "note": ""
+        },
+        {
+          "check": "zero or negative values",
+          "column": "sales",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "outliers (outside 1.5 x IQR)",
+          "column": "sales",
+          "value": "2907",
+          "note": "7.86% of rows"
+        },
+        {
+          "check": "zero or negative values",
+          "column": "quantity",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "outliers (outside 1.5 x IQR)",
+          "column": "quantity",
+          "value": "2745",
+          "note": "7.43% of rows"
+        },
+        {
+          "check": "share of total spend from the top 1% of customers",
+          "column": "sales",
+          "value": "31.8",
+          "note": "58 customers"
+        },
+        {
+          "check": "customers with more than one invoice",
+          "column": "customer_id",
+          "value": "72.4",
+          "note": "percent of customers"
+        }
+      ]
+    },
+    {
+      "name": "Walmart (after cleaning)",
+      "checks": [
+        {
+          "check": "rows",
+          "column": "",
+          "value": "6435",
+          "note": ""
+        },
+        {
+          "check": "columns",
+          "column": "",
+          "value": "10",
+          "note": ""
+        },
+        {
+          "check": "cells with a missing value",
+          "column": "",
+          "value": "0",
+          "note": "share of all cells: 0.000%"
+        },
+        {
+          "check": "fully duplicated rows",
+          "column": "",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "first date",
+          "column": "week_date",
+          "value": "2010-02-05",
+          "note": ""
+        },
+        {
+          "check": "last date",
+          "column": "week_date",
+          "value": "2012-10-26",
+          "note": ""
+        },
+        {
+          "check": "zero or negative values",
+          "column": "weekly_sales",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "outliers (outside 1.5 x IQR)",
+          "column": "weekly_sales",
+          "value": "34",
+          "note": "0.53% of rows"
+        },
+        {
+          "check": "repeated store and week",
+          "column": "store_id, week_date",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "weeks per store (min to max)",
+          "column": "store_id",
+          "value": "143 to 143",
+          "note": "45 stores"
+        },
+        {
+          "check": "weeks that are not exactly 7 days after the previous week",
+          "column": "week_date",
+          "value": "0",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "Walmart (before cleaning)",
+      "checks": [
+        {
+          "check": "rows",
+          "column": "",
+          "value": "6435",
+          "note": ""
+        },
+        {
+          "check": "cells with a missing value",
+          "column": "",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "fully duplicated rows",
+          "column": "",
+          "value": "0",
+          "note": ""
+        },
+        {
+          "check": "zero or negative weekly sales",
+          "column": "weekly_sales",
+          "value": "0",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "Online Retail II (before cleaning)",
+      "checks": [
+        {
+          "check": "rows (invoice lines)",
+          "column": "",
+          "value": "1067371",
+          "note": ""
+        },
+        {
+          "check": "fully duplicated lines",
+          "column": "",
+          "value": "34335",
+          "note": ""
+        },
+        {
+          "check": "lines without a customer ID",
+          "column": "customer_id",
+          "value": "243007",
+          "note": "22.8% of lines"
+        },
+        {
+          "check": "cancellation lines (invoice starts with C)",
+          "column": "invoiceno",
+          "value": "19494",
+          "note": ""
+        },
+        {
+          "check": "lines with zero or negative quantity or price",
+          "column": "quantity, unit_price",
+          "value": "25700",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

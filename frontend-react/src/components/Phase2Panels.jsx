@@ -501,3 +501,50 @@ export function AnomalyPanel() {
     </Panel>
   );
 }
+
+/** Data quality checks for each dataset. */
+export function QualityPanel() {
+  const q = useEndpoint("quality");
+  const [tab, setTab] = useState(0);
+  return (
+    <Panel title="Data quality" hint="checks run on every dataset before modelling">
+      <Async endpoint={q} what="the data quality results">
+        {(data) => {
+          const ds = data.sources[tab] || data.sources[0];
+          return (
+            <>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
+                {data.sources.map((s, i) => (
+                  <button key={s.name} type="button" className="btn" disabled={i === tab} onClick={() => setTab(i)}>
+                    {s.name}
+                  </button>
+                ))}
+              </div>
+              <p className="footnote" style={{ marginBottom: 14 }}>{data.note}</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Check</th>
+                    <th>Column</th>
+                    <th className="num" style={{ paddingLeft: 20 }}>Result</th>
+                    <th style={{ paddingLeft: 20 }}>Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ds.checks.map((c, i) => (
+                    <tr key={i}>
+                      <td>{c.check}</td>
+                      <td>{c.column}</td>
+                      <td className="num" style={{ paddingLeft: 20 }}>{Number.isNaN(Number(c.value)) ? c.value : Number(c.value).toLocaleString("en-GB")}</td>
+                      <td style={{ paddingLeft: 20 }}>{c.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          );
+        }}
+      </Async>
+    </Panel>
+  );
+}
